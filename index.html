@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>李鹏翔 Pengxiang Li · 清华大学自动化系</title>
-<meta name="description" content="李鹏翔，清华大学自动化系博士研究生。研究工业过程优化、贝叶斯建模与因果推断。Pengxiang Li, Department of Automation, Tsinghua University.">
+<meta name="description" content="李鹏翔，清华大学自动化系博士研究生。研究智能决策与运筹优化、机器学习与强化学习、自动驾驶与机器人。Pengxiang Li, Department of Automation, Tsinghua University.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://thulpx.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23191919'/%3E%3Cpath d='M9 30V9h10a7 7 0 0 1 0 14h-3M16 15v15h15' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
@@ -25,7 +25,7 @@
   -webkit-text-size-adjust:100%;
 }
 *,*::before,*::after{box-sizing:border-box}
-body,h1,h2,h3,p,figure,ul{margin:0}
+body,h1,h2,h3,h4,p,figure,ul{margin:0}
 body{background:#fff}
 a,button{color:inherit;text-decoration:none}
 button{background:#fff;border:0;padding:0;cursor:pointer;font:inherit}
@@ -44,7 +44,7 @@ nav a.active::after{content:"";position:absolute;inset:auto 0 0;height:2px;backg
 .ico{width:1.05em;height:1.05em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 #lang,.contacts a,.pubtools a,.pubtools button{gap:.4em}
 #lang{font-size:14px;font-weight:700;white-space:nowrap;padding:4px 8px;border:1px solid #bbb}
-h1,h2,h3{font-family:var(--font);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+h1,h2,h3,h4{font-family:var(--font);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 h1{font-size:21px;margin:0 0 5px}
 h1 small{font-size:17px;font-weight:400;margin-left:8px}
 h2{font-size:18px}
@@ -93,10 +93,25 @@ figcaption{color:var(--muted);font-size:13px;line-height:1.35;text-align:center;
 .pubtools{margin-top:6px;gap:7px;flex-wrap:wrap;font-size:13.5px;line-height:1.3}
 .pubtools a,.pubtools button{padding:3px 7px;border:1px solid #ccc}
 .pubtools .ico{width:1em;height:1em}
-#projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
-#projects>h2,#projects>article:not(.text-only),#projects>.repo{grid-column:1/-1}
-#projects>article.text-only{display:block;min-width:0;padding:9px 12px 11px;border:1px solid var(--line);margin:3px 0 8px}
-#projects>article.text-only h3{margin-bottom:2px}
+.topics strong a{display:inline-flex;align-items:baseline;gap:6px}
+.topics strong a:hover,.track-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.topics strong .ico{width:.86em;height:.86em}
+.track-links{display:flex;flex-wrap:wrap;gap:3px 12px;color:var(--muted);font-size:14px}
+.track-links a{padding:3px 0}
+.project-track>h3{border-top:1px solid var(--line);padding-top:8px;font-size:17px}
+.project-track:first-of-type>h3{border-top:0;padding-top:2px}
+.project-track article h4{font-size:16px}
+.project-track>article.text-only{display:block;padding:10px 0}
+.project-track>article.text-only h4{margin-bottom:2px}
+.featured-project{display:block;padding:12px 0 14px}
+.project-heading{display:flex;align-items:baseline;justify-content:space-between;gap:5px 14px;flex-wrap:wrap}
+.project-heading .pubtools{margin:0}
+.project-result{color:var(--muted)}
+.project-result strong{color:var(--ink)}
+.project-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.project-gallery figure{width:auto;align-self:stretch}
+.project-gallery .preview{height:auto;min-height:0;aspect-ratio:16/9;padding:3px}
+.project-gallery .preview img{width:100%;height:100%}
 .repo{gap:6px;font-size:14.5px;flex-wrap:wrap;border:1px solid var(--line);padding:7px 10px;margin:5px 0 0}
 .timeline>div{display:grid;grid-template-columns:133px minmax(0,1fr);gap:15px;padding:9px 0;border-bottom:1px solid var(--line)}
 .timeline>div:first-child{padding-top:3px}
@@ -155,8 +170,7 @@ body:has(dialog[open]){overflow:hidden}
  .filters button{padding:2px 5px}
  article{grid-template-columns:138px minmax(0,1fr);gap:12px;padding:10px 0}
  .preview{height:100px}
- #projects{column-gap:12px}
- #projects>article.text-only{padding:8px}
+ .project-gallery{gap:8px}
  .timeline>div{grid-template-columns:110px minmax(0,1fr);gap:9px}
  .awards{grid-template-columns:1fr}
 }
@@ -169,8 +183,10 @@ body:has(dialog[open]){overflow:hidden}
  article{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:10px 0}
  article figure{order:2;width:min(100%,230px);align-self:flex-start}
  .preview{height:110px}
- #projects{grid-template-columns:1fr;column-gap:0}
- #projects>article.text-only{margin:3px 0 6px;padding:9px 10px}
+ .project-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .project-gallery figure:first-child{grid-column:1/-1}
+ .project-gallery figcaption{font-size:12px}
+ .track-links{gap:0 10px}
  .timeline>div{display:block}
  .timeline time{display:block;margin-bottom:2px}
 }
@@ -195,7 +211,7 @@ body:has(dialog[open]){overflow:hidden}
 <a href="#profile" class="skip"><span class="zh">跳至正文</span><span class="en">Skip to content</span></a>
 <header><div class="wrap bar">
 <nav id="nav" aria-label="Navigation">
-<a href="#profile" class="active"><span class="zh">首页</span><span class="en">Home</span></a><a href="#education"><span class="zh">教育经历</span><span class="en">Education</span></a><a href="#research"><span class="zh">研究方向</span><span class="en">Research</span></a><a href="#papers"><span class="zh">论文成果</span><span class="en">Publications</span></a><a href="#projects"><span class="zh">科研项目</span><span class="en">Projects</span></a><a href="#internships"><span class="zh">实习经历</span><span class="en">Internships</span></a><a href="#honors"><span class="zh">荣誉奖励</span><span class="en">Honors</span></a>
+<a href="#profile" class="active"><span class="zh">首页</span><span class="en">Home</span></a><a href="#education"><span class="zh">教育经历</span><span class="en">Education</span></a><a href="#research"><span class="zh">研究方向</span><span class="en">Research</span></a><a href="#projects"><span class="zh">科研项目</span><span class="en">Projects</span></a><a href="#papers"><span class="zh">论文成果</span><span class="en">Publications</span></a><a href="#internships"><span class="zh">实习经历</span><span class="en">Internships</span></a><a href="#honors"><span class="zh">荣誉奖励</span><span class="en">Honors</span></a>
 </nav>
 <button id="lang" aria-label="English"><svg class="ico"><use href="#globe"/></svg><span class="zh">EN</span><span class="en">中文</span></button>
 <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
@@ -206,7 +222,7 @@ body:has(dialog[open]){overflow:hidden}
 <h1><span class="zh">李鹏翔</span><span class="en">Pengxiang Li</span> <small><span class="zh">Pengxiang Li</span><span class="en">李鹏翔</span></small></h1>
 <div class="role"><span class="zh">清华大学自动化系　博士研究生</span><span class="en">PhD Student, Department of Automation, Tsinghua University</span></div>
 <div class="lab"><span class="zh">工业智能与系统研究所 · 控制科学与工程</span><span class="en">Institute of Industrial Intelligence and Systems</span></div>
-<p class="interests"><span class="zh"><b>研究方向：</b>智能决策、时序预测、强化学习、因果推断、多目标优化</span><span class="en"><b>Research interests:</b> Intelligent decision-making, time-series forecasting, reinforcement learning, causal inference, and multi-objective optimization.</span></p>
+<p class="interests"><span class="zh"><b>研究方向：</b>智能决策与运筹优化、机器学习与强化学习、自动驾驶与机器人</span><span class="en"><b>Research:</b> Intelligent decision-making and operations research, machine learning and reinforcement learning, autonomous driving and robotics.</span></p>
 <p class="intro"><span class="zh">研究聚焦小样本工业过程建模与优化，涵盖物理约束与工艺先验融合下的系统辨识、因果推断及参数优化。</span><span class="en">Research focuses on industrial process modeling and optimization under limited data, integrating physical constraints and process knowledge into system identification, causal inference, and parameter optimization.</span></p>
 <div class="contacts">
 <a href="mailto:lipx25@mails.tsinghua.edu.cn"><svg class="ico"><use href="#mail"/></svg>lipx25@mails.tsinghua.edu.cn</a>
@@ -234,10 +250,198 @@ body:has(dialog[open]){overflow:hidden}
 </div></section>
 <section id="research"><h2><span class="zh">研究方向</span><span class="en">Research Interests</span></h2>
 <div class="topics">
-<p><strong><span class="zh">时序预测与系统建模</span><span class="en">Time-Series Forecasting and System Modeling</span></strong><span class="zh">面向非平稳、多工况及小样本工业数据，研究时序特征学习、工况表征与概率预测，融合物理约束和工艺先验，提升模型的预测可靠性与不确定性量化能力。</span><span class="en">Study temporal feature learning, operating-regime representation, and probabilistic forecasting for nonstationary, multi-regime industrial processes with limited data, incorporating physical constraints and process knowledge to improve predictive reliability and uncertainty quantification.</span></p>
-<p><strong><span class="zh">因果推断与迁移学习</span><span class="en">Causal Inference and Transfer Learning</span></strong><span class="zh">研究复杂工业过程中变量间的因果关系、连续干预效应及跨工况知识迁移，关注高维混杂、分布漂移和多阶段误差传播，提升模型的泛化能力。</span><span class="en">Investigate causal relationships, continuous intervention effects, and knowledge transfer across operating regimes, addressing high-dimensional confounding, distribution shifts, and error propagation across stages to improve model generalization.</span></p>
-<p><strong><span class="zh">智能决策与多目标优化</span><span class="en">Intelligent Decision-Making and Multi-Objective Optimization</span></strong><span class="zh">面向多阶段、高维及强约束决策问题，研究融合贝叶斯推断、进化优化和强化学习的参数优化与序贯决策方法，兼顾多目标性能、可行性与鲁棒性。</span><span class="en">Research parameter optimization and sequential decision-making for multi-stage, high-dimensional, constrained problems by integrating Bayesian inference, evolutionary optimization, and reinforcement learning to balance multiple objectives, feasibility, and robustness.</span></p>
+  <p><strong><a href="#decision-optimization"><span class="zh">智能决策与运筹优化</span><span class="en">Intelligent Decision-Making &amp; Operations Research</span> <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></strong><span class="zh">面向容量约束路径和多阶段工业参数决策，结合混合遗传搜索、学习增强邻域搜索与贝叶斯推断。</span><span class="en">Capacitated routing and multi-stage industrial decisions through hybrid genetic search, learning-guided local search and Bayesian inference.</span></p>
+  <p><strong><a href="#machine-learning-rl"><span class="zh">机器学习与强化学习</span><span class="en">Machine Learning &amp; Reinforcement Learning</span> <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></strong><span class="zh">研究跨变量长时序预测、分布漂移下的模型更新，以及基于可验证奖励的小语言模型后训练。</span><span class="en">Long-horizon multivariate forecasting, adaptation under distribution shift, and post-training small language models with verifiable rewards.</span></p>
+  <p><strong><a href="#autonomous-robotics"><span class="zh">自动驾驶与机器人</span><span class="en">Autonomous Driving &amp; Robotics</span> <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></strong><span class="zh">研究闭环车辆控制和动态轨迹规划，关注轮胎附着、赛道约束及障碍物预测误差。</span><span class="en">Closed-loop vehicle control and dynamic trajectory planning under tire friction, track constraints and uncertain obstacle forecasts.</span></p>
 </div></section>
+
+<section id="projects">
+  <div class="sectionHead">
+    <h2><span class="zh">科研项目</span><span class="en">Selected Projects</span></h2>
+    <div class="track-links">
+    <a href="#decision-optimization"><span class="zh">智能决策与运筹优化</span><span class="en">Intelligent Decision-Making &amp; Operations Research</span></a>
+    <a href="#machine-learning-rl"><span class="zh">机器学习与强化学习</span><span class="en">Machine Learning &amp; Reinforcement Learning</span></a>
+    <a href="#autonomous-robotics"><span class="zh">自动驾驶与机器人</span><span class="en">Autonomous Driving &amp; Robotics</span></a>
+    </div>
+  </div>
+<section class="project-track" id="decision-optimization" aria-labelledby="decision-optimization-title">
+  <h3 id="decision-optimization-title"><span class="zh">智能决策与运筹优化</span><span class="en">Intelligent Decision-Making &amp; Operations Research</span></h3>
+  <article id="hgs-cvrp" class="featured-project">
+    <div class="content">
+      <div class="project-heading">
+        <h4><span class="zh">混合遗传搜索与容量约束物流路径优化</span><span class="en">Hybrid Genetic Search for Capacitated Vehicle Routing</span></h4>
+        <div class="pubtools">
+          <a href="https://github.com/THULPX/hgs-cvrp"><svg class="ico" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://github.com/THULPX/hgs-cvrp/blob/main/ppt/hgs-cvrp.pptx"><svg class="ico" aria-hidden="true"><use href="#external"/></svg><span class="zh">演示文稿</span><span class="en">Slides</span></a>
+        </div>
+      </div>
+      <p><span class="zh">基于 HGS-CVRP，将巨型回路编码、Split 动态规划、可行与不可行双子种群和 SWAP* 邻域搜索串联，构建纯容量专用的 C++ 求解分支。</span><span class="en">Built a capacity-only C++ solver variant on HGS-CVRP, combining giant-tour encoding, Split dynamic programming, feasible and infeasible subpopulations, and SWAP* local search.</span></p>
+      <p class="project-result"><strong><span class="zh">平均求解耗时下降 7.4%</span><span class="en">7.4% lower mean solve time</span></strong><span class="zh">。</span><span class="en">. </span><span class="zh">在 4 个算例、5 个种子的 20 组配对测试中，总路线里程与原版逐组一致。</span><span class="en">Total route distance matched the baseline in every paired run across four instances and five seeds.</span></p>
+    </div>
+    <div class="project-gallery">
+    <figure>
+      <a class="preview" href="assets/projects/hgs-cvrp/delivery-routes.png" aria-haspopup="dialog" aria-labelledby="hgs-cvrp-figure-1"><img width="1600" height="900" src="assets/projects/hgs-cvrp/delivery-routes.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="hgs-cvrp-figure-1"><span class="zh">同一配送实例的三种路线</span><span class="en">Three solutions on the same routing instance</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/hgs-cvrp/architecture.png" aria-haspopup="dialog" aria-labelledby="hgs-cvrp-figure-2"><img width="1600" height="900" src="assets/projects/hgs-cvrp/architecture.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="hgs-cvrp-figure-2"><span class="zh">纯容量专用内核架构</span><span class="en">Capacity-only solver architecture</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/hgs-cvrp/runtime-by-instance.png" aria-haspopup="dialog" aria-labelledby="hgs-cvrp-figure-3"><img width="1600" height="900" src="assets/projects/hgs-cvrp/runtime-by-instance.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="hgs-cvrp-figure-3"><span class="zh">按配送实例比较求解耗时</span><span class="en">Solve time by routing instance</span></figcaption>
+    </figure>
+    </div>
+  </article>
+  <article id="pomo-tsp" class="featured-project">
+    <div class="content">
+      <div class="project-heading">
+        <h4><span class="zh">POMO 多起点策略与迭代 2-opt 路径优化</span><span class="en">Multi-Start POMO with Iterated 2-opt for TSP</span></h4>
+        <div class="pubtools">
+          <a href="https://github.com/THULPX/pomo-tsp"><svg class="ico" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://github.com/THULPX/pomo-tsp/blob/main/ppt/pomo-tsp.pptx"><svg class="ico" aria-hidden="true"><use href="#external"/></svg><span class="zh">演示文稿</span><span class="en">Slides</span></a>
+        </div>
+      </div>
+      <p><span class="zh">用 Transformer 注意力策略和 POMO 组内基线生成多起点回路，再用 Numba 编译的 2-opt 做增量搜索，停滞时按轮数增加交换扰动。</span><span class="en">A Transformer attention policy trained with the POMO baseline generates tours from multiple starts. Numba-compiled 2-opt improves the candidates, with stronger swap perturbations when search stalls.</span></p>
+      <p class="project-result"><strong><span class="zh">平均后处理耗时由 18.84 ms 降至 0.41 ms</span><span class="en">Mean post-processing time fell from 18.84 ms to 0.41 ms</span></strong><span class="zh">。</span><span class="en">. </span><span class="zh">在 384 个 TSP20 实例上与 ALNS 对照，平均回路长度也小幅下降。</span><span class="en">Against ALNS on 384 TSP20 instances, average tour length also decreased slightly.</span></p>
+    </div>
+    <div class="project-gallery">
+    <figure>
+      <a class="preview" href="assets/projects/pomo-tsp/tsp-tour-comparison.png" aria-haspopup="dialog" aria-labelledby="pomo-tsp-figure-1"><img width="1600" height="900" src="assets/projects/pomo-tsp/tsp-tour-comparison.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="pomo-tsp-figure-1"><span class="zh">同一组城市的三种闭合回路</span><span class="en">Three tours through the same cities</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/pomo-tsp/architecture.png" aria-haspopup="dialog" aria-labelledby="pomo-tsp-figure-2"><img width="1600" height="900" src="assets/projects/pomo-tsp/architecture.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="pomo-tsp-figure-2"><span class="zh">共享策略与两类搜索器</span><span class="en">Shared policy and two search methods</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/pomo-tsp/search-latency-percentiles.png" aria-haspopup="dialog" aria-labelledby="pomo-tsp-figure-3"><img width="1600" height="900" src="assets/projects/pomo-tsp/search-latency-percentiles.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="pomo-tsp-figure-3"><span class="zh">后处理延迟分位数</span><span class="en">Post-processing latency percentiles</span></figcaption>
+    </figure>
+    </div>
+  </article>
+  <article class="text-only"><div class="content"><div class="meta">2025.09 — 2026.06 · <span class="zh">项目负责人 · 清华大学科研项目 · 脱密</span><span class="en">Project Lead · Tsinghua University · Redacted</span></div><h4><span class="zh">基于贝叶斯推断与知识约束的XX多阶段操作参数智能优化</span><span class="en">Intelligent Multi-Stage XX Operating Parameter Optimization via Bayesian Inference and Knowledge Constraints</span></h4><p><span class="zh"><b>技术方案：</b>针对高维、小样本及多阶段参数强耦合条件下的多目标优化问题，构建融合贝叶斯逆向推断、专家知识约束与增量学习的智能决策框架。采用参数离散化、敏感特征识别及非活跃变量锁定机制压缩高维决策空间，利用贝叶斯后验概率推断实现目标指标驱动的参数逆向设定。设计基于全局一致率与敏感特征优先的分层匹配预测模型，并引入 Spearman 秩相关分析与动态权重更新机制，实现专家先验知识与历史数据规律的自适应融合。</span><span class="en"><b>Approach:</b> Developed an intelligent decision-making framework integrating Bayesian inverse inference, expert knowledge constraints, and incremental learning for multi-objective optimization with high-dimensional, small-sample data and strongly coupled multi-stage parameters. Parameter discretization, sensitive-feature identification, and inactive-variable fixing reduce the dimensionality of the decision space, and Bayesian posterior inference enables target-driven inverse parameter selection. A hierarchical matching prediction model prioritizes sensitive features and global consistency, with Spearman rank correlation and dynamic weight updates adaptively integrating expert priors with historical data patterns.</span></p><p><span class="zh"><b>实现效果：</b>完成特征提取、贝叶斯协同寻优及知识增量更新的算法开发，实现多阶段参数调整的智能决策。面向新一代产品开展实验，验证算法在高维稀疏数据与多目标耦合条件下的协同寻优能力，显著降低参数调试成本。</span><span class="en"><b>Results:</b> Completed algorithms for feature extraction, Bayesian joint optimization, and incremental knowledge updates to support intelligent decision-making for multi-stage parameter adjustment. Experiments on a next-generation product validated joint optimization under sparse high-dimensional data and coupled objectives, substantially reducing parameter-tuning costs.</span></p></div></article>
+</section>
+<section class="project-track" id="machine-learning-rl" aria-labelledby="machine-learning-rl-title">
+  <h3 id="machine-learning-rl-title"><span class="zh">机器学习与强化学习</span><span class="en">Machine Learning &amp; Reinforcement Learning</span></h3>
+  <article id="itransformer-forecasting" class="featured-project">
+    <div class="content">
+      <div class="project-heading">
+        <h4><span class="zh">iTransformer 与滚动岭回归融合预测</span><span class="en">iTransformer with Rolling Ridge Regression</span></h4>
+        <div class="pubtools">
+          <a href="https://github.com/THULPX/itransformer-forecasting"><svg class="ico" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://github.com/THULPX/itransformer-forecasting/blob/main/ppt/itransformer-forecasting.pptx"><svg class="ico" aria-hidden="true"><use href="#external"/></svg><span class="zh">演示文稿</span><span class="en">Slides</span></a>
+        </div>
+      </div>
+      <p><span class="zh">以倒置变量嵌入和跨变量注意力提取全局依赖，引入训练段估计的有向滞后先验，将神经预测与仅使用已观测目标更新的滚动岭回归逐步融合。</span><span class="en">Inverted embeddings and cross-variable attention capture global dependencies with a training-derived lag prior. A rolling ridge model fitted on fully observed targets supplies a second forecast at each horizon.</span></p>
+      <p class="project-result"><strong><span class="zh">原测试段与新增时段 MSE 分别下降 3.80% 和 5.67%</span><span class="en">MSE fell by 3.80% on the original test period and 5.67% on the later period</span></strong><span class="zh">。</span><span class="en">. </span><span class="zh">以 ETTh1 的 96 小时预测回测对比原版 iTransformer。</span><span class="en">The comparison uses 96-hour forecasts on ETTh1 against the original iTransformer.</span></p>
+    </div>
+    <div class="project-gallery">
+    <figure>
+      <a class="preview" href="assets/projects/itransformer-forecasting/forecast-examples.png" aria-haspopup="dialog" aria-labelledby="itransformer-forecasting-figure-1"><img width="1600" height="900" src="assets/projects/itransformer-forecasting/forecast-examples.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="itransformer-forecasting-figure-1"><span class="zh">96 小时预测与实测曲线</span><span class="en">96-hour forecasts and observations</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/itransformer-forecasting/architecture.png" aria-haspopup="dialog" aria-labelledby="itransformer-forecasting-figure-2"><img width="1600" height="900" src="assets/projects/itransformer-forecasting/architecture.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="itransformer-forecasting-figure-2"><span class="zh">注意力与滚动岭回归双分支</span><span class="en">Attention and rolling-ridge branches</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/itransformer-forecasting/mse-by-horizon.png" aria-haspopup="dialog" aria-labelledby="itransformer-forecasting-figure-3"><img width="1600" height="900" src="assets/projects/itransformer-forecasting/mse-by-horizon.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="itransformer-forecasting-figure-3"><span class="zh">按预测步长比较均方误差</span><span class="en">MSE by forecast horizon</span></figcaption>
+    </figure>
+    </div>
+  </article>
+  <article id="grpo-arithmetic" class="featured-project">
+    <div class="content">
+      <div class="project-heading">
+        <h4><span class="zh">SmolLM2 算术后训练与可验证奖励</span><span class="en">SmolLM2 Arithmetic Post-Training with Verifiable Rewards</span></h4>
+        <div class="pubtools">
+          <a href="https://github.com/THULPX/grpo-arithmetic"><svg class="ico" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://github.com/THULPX/grpo-arithmetic/blob/main/ppt/grpo-arithmetic.pptx"><svg class="ico" aria-hidden="true"><use href="#external"/></svg><span class="zh">演示文稿</span><span class="en">Slides</span></a>
+        </div>
+      </div>
+      <p><span class="zh">对 SmolLM2-135M 使用 Q/V 投影 LoRA 与受限数字解码，比较 SFT、DPO 和 GRPO。改进实验从同一个有序分布监督检查点分出监督续训与混合 GRPO。</span><span class="en">Applied LoRA to the Q/V projections of SmolLM2-135M and restricted decoding to digits. After comparing SFT, DPO and GRPO, the follow-up study compares supervised continuation and hybrid GRPO from the same ordinal-supervised checkpoint.</span></p>
+      <p class="project-result"><strong><span class="zh">监督续训 85.42%，混合 GRPO 84.58%</span><span class="en">85.42% for supervised continuation and 84.58% for hybrid GRPO</span></strong><span class="zh">。</span><span class="en">. </span><span class="zh">单模型准确率取 3 个训练种子在同一组 80 道留出算术题上的平均。</span><span class="en">Single-model accuracies are averages across three training seeds on the same 80 held-out arithmetic problems.</span></p>
+    </div>
+    <div class="project-gallery">
+    <figure>
+      <a class="preview" href="assets/projects/grpo-arithmetic/held-out-question-examples.png" aria-haspopup="dialog" aria-labelledby="grpo-arithmetic-figure-1"><img width="1600" height="900" src="assets/projects/grpo-arithmetic/held-out-question-examples.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="grpo-arithmetic-figure-1"><span class="zh">留出算术题的逐题预测示例</span><span class="en">Example predictions on held-out problems</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/grpo-arithmetic/architecture.png" aria-haspopup="dialog" aria-labelledby="grpo-arithmetic-figure-2"><img width="1600" height="900" src="assets/projects/grpo-arithmetic/architecture.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="grpo-arithmetic-figure-2"><span class="zh">有序监督预热与续训分支</span><span class="en">Ordinal supervised warm-up and continuation branches</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/grpo-arithmetic/accuracy-and-ensemble.png" aria-haspopup="dialog" aria-labelledby="grpo-arithmetic-figure-3"><img width="1600" height="900" src="assets/projects/grpo-arithmetic/accuracy-and-ensemble.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="grpo-arithmetic-figure-3"><span class="zh">单模型及集成准确率</span><span class="en">Single-model and ensemble accuracy</span></figcaption>
+    </figure>
+    </div>
+  </article>
+  <article class="text-only"><div class="content"><div class="meta">2026.02 — 2026.10 · <span class="zh">项目负责人 · 清华大学科研项目 · 脱密</span><span class="en">Project Lead · Tsinghua University · Redacted</span></div><h4><span class="zh">基于时序预测与强化学习的XX工业过程关键指标预测及参数优化</span><span class="en">Key Indicator Forecasting and Parameter Optimization for Industrial XX via Time-Series Prediction and Reinforcement Learning</span></h4><p><span class="zh"><b>技术方案：</b>针对非平稳、多工况工业过程的预测与优化问题，构建基于因果卷积、Transformer 及多分支注意力机制的时序预测模型，利用变分贝叶斯高斯混合模型（VB-GMM）与隐马尔可夫模型（HMM）识别潜在运行工况，结合残差学习实现局部时序特征与全局依赖关系的自适应融合，并通过异方差概率建模与区间校准量化预测不确定性。在此基础上，设计融合群体进化与约束强化学习的双分支优化算法，实现复杂工艺约束下高维时序操作参数的协同寻优。</span><span class="en"><b>Approach:</b> Developed a time-series prediction model based on causal convolution, Transformers, and multi-branch attention for forecasting and optimization in nonstationary, multi-regime industrial processes. A variational Bayesian Gaussian mixture model (VB-GMM) and hidden Markov model (HMM) identify latent operating regimes. Residual learning adaptively integrates local temporal features with global dependencies; heteroscedastic probabilistic modeling and interval calibration quantify predictive uncertainty. A dual-branch optimization algorithm combining population-based evolution and constrained reinforcement learning jointly optimizes high-dimensional time-varying operating parameters under complex process constraints.</span></p><p><span class="zh"><b>实现效果：</b>完成工况识别、指标预测与参数优化的整体算法开发。在真实工业数据上，模型预测性能优于 XGBoost、TimeFilter、TimeMixer 等 7 种 SOTA 对比模型；参数优化效果优于 DS-SLSQP、LRA-CMA-ES、IVYA 等 6 种 SOTA 对比算法。</span><span class="en"><b>Results:</b> Completed the integrated algorithms for regime identification, indicator prediction, and parameter optimization. On real industrial data, forecasting performance outperformed seven state-of-the-art comparison models, including XGBoost, TimeFilter, and TimeMixer; parameter optimization outperformed six comparison algorithms, including DS-SLSQP, LRA-CMA-ES, and IVYA.</span></p></div></article>
+  <article><figure><a class="preview" href="poetry-edit.png" aria-haspopup="dialog"><img width="1187" height="445" src="poetry-edit.png" alt="基于文本编辑的图像纠错框架 / Text-guided image correction framework" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico"><use href="#external"/></svg></span></a><figcaption><span class="zh">基于文本编辑的图像纠错框架</span><span class="en">Text-guided image correction framework</span><span class="source"> · <span class="zh">图 2-4</span><span class="en">Fig. 2-4</span></span></figcaption></figure><div class="content"><div class="meta">2023.10 — 2024.06 · <span class="zh">项目负责人 · 指导教师：张宇教授</span><span class="en">Project Lead · Advisor: Prof. Yu Zhang</span></div><h4><span class="zh">Poetry2Image：基于可控 AIGC 的古典诗歌图像生成迭代校正框架</span><span class="en">Poetry2Image: An Iterative Correction Framework for Images Generated from Chinese Classical Poetry</span></h4><p><span class="zh"><b>项目概述：</b>针对古典诗歌文本隐含语义复杂、视觉元素表达困难及扩散模型生成内容可控性不足的问题，提出融合多模态语义识别、文本监督与扩散生成（Diffusion Model）的迭代校正框架。构建图像生成、语义纠错与反馈再生成的闭环机制，通过识别并固化初始生成图像中的核心语义元素，将文本监督信息引入二次扩散生成过程，实现图像内容的定向修正与迭代优化，降低扩散生成过程中的随机性，提高图像生成的可控性及文本与图像的语义一致性。</span><span class="en"><b>Project overview:</b> Proposed an iterative correction framework combining multimodal semantic recognition, text supervision, and diffusion generation to address the implicit semantics of classical poetry, the difficulty of representing imagery, and limited controllability of diffusion-generated content. A closed loop of image generation, semantic correction, and feedback-driven regeneration identifies and fixes core semantic elements of the initial image. Text supervision guides secondary diffusion generation to enable targeted correction and iterative refinement, reducing randomness and improving controllability and text–image semantic consistency.</span></p><p><span class="zh"><b>主要职责与成果：</b>完成古典诗词数据集构建、文本语义信息处理、迭代校正框架设计及二次扩散生成算法开发，实现从文本输入、初始图像生成到语义反馈校正的自动化算法流程，提出面向语义一致性与图像生成质量的完整评测策略；项目获批国家级大学生创新创业训练计划项目，相关研究论文以共同第一作者身份在 arXiv 公开。</span><span class="en"><b>Responsibilities and outcomes:</b> Completed construction of the classical-poetry dataset, textual semantic processing, iterative correction framework design, and secondary diffusion generation algorithms. Established an automated pipeline from text input and initial image generation to semantic-feedback correction, as well as a comprehensive evaluation strategy for semantic consistency and image quality. The project received national undergraduate innovation and entrepreneurship training program approval; the associated paper was made available on arXiv, with a co-first-author contribution.</span></p></div></article>
+</section>
+<section class="project-track" id="autonomous-robotics" aria-labelledby="autonomous-robotics-title">
+  <h3 id="autonomous-robotics-title"><span class="zh">自动驾驶与机器人</span><span class="en">Autonomous Driving &amp; Robotics</span></h3>
+  <article id="mpcc-racing" class="featured-project">
+    <div class="content">
+      <div class="project-heading">
+        <h4><span class="zh">曲率预瞄与低附着保护的竞速轮廓控制</span><span class="en">Racing MPCC with Curvature Preview and Low-Grip Protection</span></h4>
+        <div class="pubtools">
+          <a href="https://github.com/THULPX/mpcc-racing"><svg class="ico" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://github.com/THULPX/mpcc-racing/blob/main/ppt/mpcc-racing.pptx"><svg class="ico" aria-hidden="true"><use href="#external"/></svg><span class="zh">演示文稿</span><span class="en">Slides</span></a>
+        </div>
+      </div>
+      <p><span class="zh">用动态自行车模型和摩擦圆约束预测车辆状态，在滚动时域内联合优化轮廓误差、滞后误差和沿赛道进度，并用前方曲率与制动余量调节进度权重。</span><span class="en">A dynamic bicycle model with friction-circle constraints predicts vehicle motion. The receding-horizon controller balances contouring error, lag error and progress, with a progress weight adjusted by curvature preview and braking margin.</span></p>
+      <p class="project-result"><strong><span class="zh">原 9 圈闭环仿真平均圈时缩短 7.31%</span><span class="en">Mean lap time fell 7.31% on the original nine simulated laps</span></strong><span class="zh">。</span><span class="en">. </span><span class="zh">与固定权重 MPCC 相比横向 RMSE 上升。新版两组共 18 圈均完赛，未发生越界。</span><span class="en">Lateral RMSE increased relative to fixed-weight MPCC. The updated controller completed all 18 laps across both simulation groups without leaving the track.</span></p>
+    </div>
+    <div class="project-gallery">
+    <figure>
+      <a class="preview" href="assets/projects/mpcc-racing/closed-loop-racing-lines.png" aria-haspopup="dialog" aria-labelledby="mpcc-racing-figure-1"><img width="1600" height="900" src="assets/projects/mpcc-racing/closed-loop-racing-lines.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="mpcc-racing-figure-1"><span class="zh">同一赛道工况的闭环轨迹</span><span class="en">Closed-loop trajectories under the same track conditions</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/mpcc-racing/architecture.png" aria-haspopup="dialog" aria-labelledby="mpcc-racing-figure-2"><img width="1600" height="900" src="assets/projects/mpcc-racing/architecture.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="mpcc-racing-figure-2"><span class="zh">曲率预瞄与轮廓控制闭环</span><span class="en">Curvature preview in the MPCC loop</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/mpcc-racing/friction-sweep.png" aria-haspopup="dialog" aria-labelledby="mpcc-racing-figure-3"><img width="1600" height="900" src="assets/projects/mpcc-racing/friction-sweep.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="mpcc-racing-figure-3"><span class="zh">不同附着条件下的圈时与误差</span><span class="en">Lap time and tracking error across grip levels</span></figcaption>
+    </figure>
+    </div>
+  </article>
+  <article id="frenet-trajectory-planning" class="featured-project">
+    <div class="content">
+      <div class="project-heading">
+        <h4><span class="zh">基于 Frenet 坐标与方向风险的动态避障</span><span class="en">Frenet Trajectory Planning with Directional Risk</span></h4>
+        <div class="pubtools">
+          <a href="https://github.com/THULPX/frenet-trajectory-planning"><svg class="ico" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://github.com/THULPX/frenet-trajectory-planning/blob/main/ppt/frenet-trajectory-planning.pptx"><svg class="ico" aria-hidden="true"><use href="#external"/></svg><span class="zh">演示文稿</span><span class="en">Slides</span></a>
+        </div>
+      </div>
+      <p><span class="zh">通过 CommonRoad 五次多项式生成 Frenet 候选轨迹，将障碍车纵横向预测误差投影到车心连线，按标准化净距执行筛选，并加入提前制动候选与安全余量回退。</span><span class="en">CommonRoad quintic polynomials generate Frenet candidates. Longitudinal and lateral obstacle forecast errors are projected onto the line joining vehicle centers. Normalized clearance governs screening, with early-braking candidates and a clearance-based fallback.</span></p>
+      <p class="project-result"><strong><span class="zh">碰撞场景由 40 降至 7</span><span class="en">Collision cases fell from 40 to 7</span></strong><span class="zh">。</span><span class="en">. </span><span class="zh">在三种方法共同有解的 711 个开环仿真场景中，相比首轮风险方法，平均前进距离有所减少。</span><span class="en">Across 711 open-loop simulation scenarios solvable by all three methods, mean forward progress decreased relative to the earlier risk-aware planner.</span></p>
+    </div>
+    <div class="project-gallery">
+    <figure>
+      <a class="preview" href="assets/projects/frenet-trajectory-planning/avoided-collision-scene.png" aria-haspopup="dialog" aria-labelledby="frenet-trajectory-planning-figure-1"><img width="1600" height="900" src="assets/projects/frenet-trajectory-planning/avoided-collision-scene.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="frenet-trajectory-planning-figure-1"><span class="zh">避障成功的配对仿真场景</span><span class="en">Paired simulation example with a collision avoided</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/frenet-trajectory-planning/architecture.png" aria-haspopup="dialog" aria-labelledby="frenet-trajectory-planning-figure-2"><img width="1600" height="900" src="assets/projects/frenet-trajectory-planning/architecture.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="frenet-trajectory-planning-figure-2"><span class="zh">方向风险筛选与制动候选架构</span><span class="en">Directional risk screening and braking candidates</span></figcaption>
+    </figure>
+    <figure>
+      <a class="preview" href="assets/projects/frenet-trajectory-planning/clearance-over-time.png" aria-haspopup="dialog" aria-labelledby="frenet-trajectory-planning-figure-3"><img width="1600" height="900" src="assets/projects/frenet-trajectory-planning/clearance-over-time.png" alt="" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#external"/></svg></span></a>
+      <figcaption id="frenet-trajectory-planning-figure-3"><span class="zh">成功与失败场景的最小净距</span><span class="en">Minimum clearance in successful and failed cases</span></figcaption>
+    </figure>
+    </div>
+  </article>
+  <article><figure><a class="preview" href="driving.png" aria-haspopup="dialog"><img width="1920" height="1080" src="driving.png" alt="多模态感知与分支控制网络 / Multimodal perception and conditional control networks" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico"><use href="#external"/></svg></span></a><figcaption><span class="zh">多模态感知与分支控制网络</span><span class="en">Multimodal perception and conditional control networks</span><span class="source"> · <span class="zh">LLMCILRS</span><span class="en">LLMCILRS</span></span></figcaption></figure><div class="content"><div class="meta">2024.03 — 2024.09 · <span class="zh">项目负责人 · 指导教师：刘劼教授（IEEE Fellow）</span><span class="en">Project Lead · Advisor: Prof. Jie Liu (IEEE Fellow)</span></div><h4><span class="zh">基于多模态大语言模型的自动驾驶行为规划</span><span class="en">Multimodal Large Language Model-Based Behavior Planning for Autonomous Driving</span></h4><p><span class="zh"><b>项目概述：</b>面向复杂驾驶场景下的环境感知、自主决策与运动控制问题，构建基于 Transformer 架构的多控制网络端到端行为规划模型。利用多模态特征融合机制对视觉图像与车辆状态信息进行联合编码，通过注意力机制提取不同模态特征之间的关联关系，实现环境感知信息与车辆运动状态的深度融合。设计多控制网络实现不同控制任务的协同决策，建立从多模态感知输入到车辆控制指令（转向、油门、刹车）的端到端映射。</span><span class="en"><b>Project overview:</b> Developed a Transformer-based end-to-end behavior planning model with multiple control networks to address environmental perception, autonomous decision-making, and motion control in complex driving scenarios. Multimodal feature fusion jointly encodes visual images and vehicle-state information, and attention captures relationships between modalities, deeply integrating environmental perception with vehicle dynamics. Multiple control networks coordinate different control tasks through an end-to-end mapping from multimodal perception to steering, throttle, and braking commands.</span></p><p><span class="zh"><b>主要职责与成果：</b>参与开发多模态大模型驱动的自动驾驶决策与控制算法，完成多传感器信息融合、导航算法集成及控制策略优化，开展算法模块联合调试与实车运行测试，优化复杂赛道环境下的车辆运动控制性能与系统运行稳定性；在 2024 CPS-IoT Week 第17届 F1TENTH 自动驾驶竞速赛中获得全球第四名。</span><span class="en"><b>Responsibilities and outcomes:</b> Contributed to autonomous driving decision-making and control algorithms driven by multimodal large models. Completed multisensor information fusion, navigation algorithm integration, and control strategy optimization, and conducted joint module debugging and real-vehicle tests to improve vehicle motion control and system stability on complex racing tracks. The team placed fourth worldwide in the 17th F1TENTH Autonomous Grand Prix at CPS-IoT Week 2024.</span></p></div></article>
+</section>
+<a class="repo" href="https://github.com/THULPX/Sismlpy"><svg class="ico"><use href="#github"/></svg><b>Sismlpy</b> <span class="zh">机器学习算法实现与学习笔记</span><span class="en">Machine learning implementations and notes</span> <svg class="ico"><use href="#external"/></svg></a>
+</section>
+
 <section id="papers"><div class="sectionHead"><h2><span class="zh">论文成果</span><span class="en">Publications</span></h2>
 <div class="filters" role="group" aria-label="Publication filters"><button aria-pressed="true" data-group="all"><span class="zh">全部</span><span class="en">All</span></button><button aria-pressed="false" data-group="pub"><span class="zh">已发表</span><span class="en">Published</span></button><button aria-pressed="false" data-group="pre"><span class="zh">预印本</span><span class="en">Preprints</span></button><button aria-pressed="false" data-group="work"><span class="zh">在投论文</span><span class="en">Submitted</span></button></div></div>
 <div id="works"><article class="work" data-kind="pub"><figure><a class="preview" href="nes-ebvis.png" aria-haspopup="dialog"><img width="1356" height="1404" src="nes-ebvis.png" alt="磁–机–压电耦合隔振系统 / Magneto-mechanical and piezoelectric isolation system" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico"><use href="#external"/></svg></span></a><figcaption><span class="zh">磁–机–压电耦合隔振系统</span><span class="en">Magneto-mechanical and piezoelectric isolation system</span><span class="source"> · <span class="zh">Fig. 3</span><span class="en">Fig. 3</span></span></figcaption></figure><div class="content"><div class="meta">2025 · <span class="zh">期刊论文</span><span class="en">Journal</span></div><h3>NES-EBVIS: An Enhanced Broadband Vibration Isolation System with a Nonlinear Energy Sink Absorber</h3><div class="authors">Chenglong Yu, <b>Pengxiang Li</b>, Tianyi Li, Zhaoyuan Li, Bo Zhao, Jiubin Tan</div><div class="venue">Nonlinear Dynamics 113, 22459–22487</div><p><span class="zh">针对非线性能量阱抑振频带受限问题，耦合磁环非线性刚度、机械调节结构与压电单元，分析正负刚度并联系统的能量转移机制及宽频隔振特性。</span><span class="en">A nonlinear energy sink integrates magnetic-ring stiffness, mechanical tuning, and piezoelectric elements. Parallel positive and negative stiffness modulate energy transfer and broadband vibration isolation.</span></p><div class="pubtools"><a href="https://doi.org/10.1007/s11071-025-11354-2">DOI <svg class="ico"><use href="#external"/></svg></a><button class="cite" aria-live="polite"><svg class="ico"><use href="#copy"/></svg><span>BibTeX</span></button><template>@article{yu2025nes,
@@ -269,13 +473,7 @@ body:has(dialog[open]){overflow:hidden}
 <article class="work" data-kind="work"><figure><a class="preview" href="g-rbim.png" aria-haspopup="dialog"><img width="2104" height="932" src="g-rbim.png" alt="区域能量约束与贝叶斯辨识 / Regional energy constraints and Bayesian estimation" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico"><use href="#external"/></svg></span></a><figcaption><span class="zh">区域能量约束与贝叶斯辨识</span><span class="en">Regional energy constraints and Bayesian estimation</span><span class="source"> · <span class="zh">G-RBIM</span><span class="en">G-RBIM</span></span></figcaption></figure><div class="content"><div class="meta">G-RBIM · <span class="zh">在投论文</span><span class="en">Submitted manuscript</span></div><h3><span class="zh">区域多面体能量约束下的贝叶斯参数辨识</span><span class="en">G-RBIM: Bayesian Parameter Identification with Exact Regional Polytopic Energy Constraints</span></h3><div class="paper-title-original zh">G-RBIM: Bayesian Parameter Identification with Exact Regional Polytopic Energy Constraints</div><p><span class="zh">针对小样本、高噪声条件下的动力学系统参数辨识问题，提出融合区域物理约束与贝叶斯推断的参数辨识方法。该方法利用 Schur 补与线性矩阵不等式（LMI），将连续多面体区域内的二次能量约束等价转化为有限顶点约束。在此基础上，结合最大后验概率估计（MAP）与序列二次规划（SQP），实现满足区域物理约束的动力学系统参数辨识。</span><span class="en">To identify dynamical system parameters under limited data and high noise, this work proposes an identification method combining regional physical constraints with Bayesian inference. Schur complements and linear matrix inequalities (LMIs) transform quadratic energy constraints over continuous polytopic regions into equivalent finite vertex constraints. Maximum a posteriori (MAP) estimation and sequential quadratic programming (SQP) then identify dynamical system parameters that satisfy regional physical constraints.</span></p></div></article>
 <article class="work" data-kind="work"><figure><a class="preview" href="hd-hbm.png" aria-haspopup="dialog"><img width="2072" height="844" src="hd-hbm.png" alt="共享与私有潜变量双分支模型 / Shared and private latent pathways" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico"><use href="#external"/></svg></span></a><figcaption><span class="zh">共享与私有潜变量双分支模型</span><span class="en">Shared and private latent pathways</span><span class="source"> · <span class="zh">HD-HBM</span><span class="en">HD-HBM</span></span></figcaption></figure><div class="content"><div class="meta">HD-HBM · <span class="zh">在投论文</span><span class="en">Submitted manuscript</span></div><h3><span class="zh">超网络驱动的层次贝叶斯解耦迁移学习</span><span class="en">HD-HBM: Hypernetwork-driven Disentangled Transfer Learning in Hierarchical Bayesian Models for Heterogeneous Industrial Processes</span></h3><div class="paper-title-original zh">HD-HBM: Hypernetwork-driven Disentangled Transfer Learning in Hierarchical Bayesian Models for Heterogeneous Industrial Processes</div><p><span class="zh">针对异构工业过程中的工况漂移与零样本迁移预测问题，提出融合超网络（Hypernetwork）、层次贝叶斯推断与解耦表征学习的迁移学习框架。该框架利用双超网络根据工况元数据动态生成条件先验与仿射后验映射，通过共享潜空间与私有潜空间分别提取跨工况共性特征与工况特异性特征。结合蒙特卡洛后验采样与元数据门控机制，实现具有不确定性量化能力的零样本迁移预测。</span><span class="en">This work addresses operating-regime shifts and zero-shot transfer forecasting in heterogeneous industrial processes through a transfer-learning framework integrating hypernetworks, hierarchical Bayesian inference, and disentangled representation learning. Two hypernetworks dynamically generate conditional priors and affine posterior mappings from operating metadata. Shared and private latent spaces extract cross-regime common features and regime-specific features respectively. Monte Carlo posterior sampling and metadata gating enable zero-shot transfer forecasting with uncertainty quantification.</span></p></div></article>
 <article class="work" data-kind="work"><figure><a class="preview" href="pcf2.png" aria-haspopup="dialog"><img width="2100" height="1076" src="pcf2.png" alt="先验约束连续因果森林 / Prior-constrained continuous causal forest" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico"><use href="#external"/></svg></span></a><figcaption><span class="zh">先验约束连续因果森林</span><span class="en">Prior-constrained continuous causal forest</span><span class="source"> · <span class="zh">PCF²</span><span class="en">PCF²</span></span></figcaption></figure><div class="content"><div class="meta">PCF² · <span class="zh">在投论文</span><span class="en">Submitted manuscript</span></div><h3><span class="zh">先验约束的连续因果森林与分布外泛化</span><span class="en">PCF2: Prior-Constrained Continuous Causal Forest for Out-of-Distribution Generalization in Multi-Stage Manufacturing</span></h3><div class="paper-title-original zh">PCF2: Prior-Constrained Continuous Causal Forest for Out-of-Distribution Generalization in Multi-Stage Manufacturing</div><p><span class="zh">针对多阶段工业过程中的高维非线性混杂、分布漂移及跨阶段误差累积问题，提出融合专家先验知识与连续因果森林的分布外泛化（OOD）模型。该模型通过物理知识掩码约束特征空间，并结合数据驱动的因果拓扑重构机制识别变量间的潜在因果关系。在此基础上，引入动态马尔可夫毯（Markov Blanket）机制筛选关键依赖关系，限制跨阶段预测误差的累积与传播，实现高维混杂条件下的因果效应估计与分布外预测。</span><span class="en">For high-dimensional nonlinear confounding, distribution shifts, and cumulative cross-stage errors in multi-stage industrial processes, this work proposes an out-of-distribution (OOD) generalization model integrating expert prior knowledge with continuous causal forests. Physical knowledge masks constrain the feature space, and data-driven causal topology reconstruction identifies potential causal relationships among variables. A dynamic Markov blanket selects key dependencies to limit cross-stage error accumulation and propagation, enabling causal effect estimation and out-of-distribution prediction under high-dimensional confounding.</span></p></div></article>
-</div></section><section id="projects"><h2><span class="zh">科研项目</span><span class="en">Selected Projects</span></h2><article class="text-only"><div class="content"><div class="meta">2026.02 — 2026.10 · <span class="zh">项目负责人 · 清华大学科研项目 · 脱密</span><span class="en">Project Lead · Tsinghua University · Redacted</span></div><h3><span class="zh">基于时序预测与强化学习的XX工业过程关键指标预测及参数优化</span><span class="en">Key Indicator Forecasting and Parameter Optimization for Industrial XX via Time-Series Prediction and Reinforcement Learning</span></h3><p><span class="zh"><b>技术方案：</b>针对非平稳、多工况工业过程的预测与优化问题，构建基于因果卷积、Transformer 及多分支注意力机制的时序预测模型，利用变分贝叶斯高斯混合模型（VB-GMM）与隐马尔可夫模型（HMM）识别潜在运行工况，结合残差学习实现局部时序特征与全局依赖关系的自适应融合，并通过异方差概率建模与区间校准量化预测不确定性。在此基础上，设计融合群体进化与约束强化学习的双分支优化算法，实现复杂工艺约束下高维时序操作参数的协同寻优。</span><span class="en"><b>Approach:</b> Developed a time-series prediction model based on causal convolution, Transformers, and multi-branch attention for forecasting and optimization in nonstationary, multi-regime industrial processes. A variational Bayesian Gaussian mixture model (VB-GMM) and hidden Markov model (HMM) identify latent operating regimes. Residual learning adaptively integrates local temporal features with global dependencies; heteroscedastic probabilistic modeling and interval calibration quantify predictive uncertainty. A dual-branch optimization algorithm combining population-based evolution and constrained reinforcement learning jointly optimizes high-dimensional time-varying operating parameters under complex process constraints.</span></p><p><span class="zh"><b>实现效果：</b>完成工况识别、指标预测与参数优化的整体算法开发。在真实工业数据上，模型预测性能优于 XGBoost、TimeFilter、TimeMixer 等 7 种 SOTA 对比模型；参数优化效果优于 DS-SLSQP、LRA-CMA-ES、IVYA 等 6 种 SOTA 对比算法。</span><span class="en"><b>Results:</b> Completed the integrated algorithms for regime identification, indicator prediction, and parameter optimization. On real industrial data, forecasting performance outperformed seven state-of-the-art comparison models, including XGBoost, TimeFilter, and TimeMixer; parameter optimization outperformed six comparison algorithms, including DS-SLSQP, LRA-CMA-ES, and IVYA.</span></p></div></article>
-<article class="text-only"><div class="content"><div class="meta">2025.09 — 2026.06 · <span class="zh">项目负责人 · 清华大学科研项目 · 脱密</span><span class="en">Project Lead · Tsinghua University · Redacted</span></div><h3><span class="zh">基于贝叶斯推断与知识约束的XX多阶段操作参数智能优化</span><span class="en">Intelligent Multi-Stage XX Operating Parameter Optimization via Bayesian Inference and Knowledge Constraints</span></h3><p><span class="zh"><b>技术方案：</b>针对高维、小样本及多阶段参数强耦合条件下的多目标优化问题，构建融合贝叶斯逆向推断、专家知识约束与增量学习的智能决策框架。采用参数离散化、敏感特征识别及非活跃变量锁定机制压缩高维决策空间，利用贝叶斯后验概率推断实现目标指标驱动的参数逆向设定。设计基于全局一致率与敏感特征优先的分层匹配预测模型，并引入 Spearman 秩相关分析与动态权重更新机制，实现专家先验知识与历史数据规律的自适应融合。</span><span class="en"><b>Approach:</b> Developed an intelligent decision-making framework integrating Bayesian inverse inference, expert knowledge constraints, and incremental learning for multi-objective optimization with high-dimensional, small-sample data and strongly coupled multi-stage parameters. Parameter discretization, sensitive-feature identification, and inactive-variable fixing reduce the dimensionality of the decision space, and Bayesian posterior inference enables target-driven inverse parameter selection. A hierarchical matching prediction model prioritizes sensitive features and global consistency, with Spearman rank correlation and dynamic weight updates adaptively integrating expert priors with historical data patterns.</span></p><p><span class="zh"><b>实现效果：</b>完成特征提取、贝叶斯协同寻优及知识增量更新的算法开发，实现多阶段参数调整的智能决策。面向新一代产品开展实验，验证算法在高维稀疏数据与多目标耦合条件下的协同寻优能力，显著降低参数调试成本。</span><span class="en"><b>Results:</b> Completed algorithms for feature extraction, Bayesian joint optimization, and incremental knowledge updates to support intelligent decision-making for multi-stage parameter adjustment. Experiments on a next-generation product validated joint optimization under sparse high-dimensional data and coupled objectives, substantially reducing parameter-tuning costs.</span></p></div></article>
-<article><figure><a class="preview" href="driving.png" aria-haspopup="dialog"><img width="1920" height="1080" src="driving.png" alt="多模态感知与分支控制网络 / Multimodal perception and conditional control networks" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico"><use href="#external"/></svg></span></a><figcaption><span class="zh">多模态感知与分支控制网络</span><span class="en">Multimodal perception and conditional control networks</span><span class="source"> · <span class="zh">LLMCILRS</span><span class="en">LLMCILRS</span></span></figcaption></figure><div class="content"><div class="meta">2024.03 — 2024.09 · <span class="zh">项目负责人 · 指导教师：刘劼教授（IEEE Fellow）</span><span class="en">Project Lead · Advisor: Prof. Jie Liu (IEEE Fellow)</span></div><h3><span class="zh">基于多模态大语言模型的自动驾驶行为规划</span><span class="en">Multimodal Large Language Model-Based Behavior Planning for Autonomous Driving</span></h3><p><span class="zh"><b>项目概述：</b>面向复杂驾驶场景下的环境感知、自主决策与运动控制问题，构建基于 Transformer 架构的多控制网络端到端行为规划模型。利用多模态特征融合机制对视觉图像与车辆状态信息进行联合编码，通过注意力机制提取不同模态特征之间的关联关系，实现环境感知信息与车辆运动状态的深度融合。设计多控制网络实现不同控制任务的协同决策，建立从多模态感知输入到车辆控制指令（转向、油门、刹车）的端到端映射。</span><span class="en"><b>Project overview:</b> Developed a Transformer-based end-to-end behavior planning model with multiple control networks to address environmental perception, autonomous decision-making, and motion control in complex driving scenarios. Multimodal feature fusion jointly encodes visual images and vehicle-state information, and attention captures relationships between modalities, deeply integrating environmental perception with vehicle dynamics. Multiple control networks coordinate different control tasks through an end-to-end mapping from multimodal perception to steering, throttle, and braking commands.</span></p><p><span class="zh"><b>主要职责与成果：</b>参与开发多模态大模型驱动的自动驾驶决策与控制算法，完成多传感器信息融合、导航算法集成及控制策略优化，开展算法模块联合调试与实车运行测试，优化复杂赛道环境下的车辆运动控制性能与系统运行稳定性；在 2024 CPS-IoT Week 第17届 F1TENTH 自动驾驶竞速赛中获得全球第四名。</span><span class="en"><b>Responsibilities and outcomes:</b> Contributed to autonomous driving decision-making and control algorithms driven by multimodal large models. Completed multisensor information fusion, navigation algorithm integration, and control strategy optimization, and conducted joint module debugging and real-vehicle tests to improve vehicle motion control and system stability on complex racing tracks. The team placed fourth worldwide in the 17th F1TENTH Autonomous Grand Prix at CPS-IoT Week 2024.</span></p></div></article>
-<article><figure><a class="preview" href="poetry-edit.png" aria-haspopup="dialog"><img width="1187" height="445" src="poetry-edit.png" alt="基于文本编辑的图像纠错框架 / Text-guided image correction framework" loading="lazy" decoding="async"><span class="expand" aria-hidden="true"><svg class="ico"><use href="#external"/></svg></span></a><figcaption><span class="zh">基于文本编辑的图像纠错框架</span><span class="en">Text-guided image correction framework</span><span class="source"> · <span class="zh">图 2-4</span><span class="en">Fig. 2-4</span></span></figcaption></figure><div class="content"><div class="meta">2023.10 — 2024.06 · <span class="zh">项目负责人 · 指导教师：张宇教授</span><span class="en">Project Lead · Advisor: Prof. Yu Zhang</span></div><h3><span class="zh">Poetry2Image：基于可控 AIGC 的古典诗歌图像生成迭代校正框架</span><span class="en">Poetry2Image: An Iterative Correction Framework for Images Generated from Chinese Classical Poetry</span></h3><p><span class="zh"><b>项目概述：</b>针对古典诗歌文本隐含语义复杂、视觉元素表达困难及扩散模型生成内容可控性不足的问题，提出融合多模态语义识别、文本监督与扩散生成（Diffusion Model）的迭代校正框架。构建图像生成、语义纠错与反馈再生成的闭环机制，通过识别并固化初始生成图像中的核心语义元素，将文本监督信息引入二次扩散生成过程，实现图像内容的定向修正与迭代优化，降低扩散生成过程中的随机性，提高图像生成的可控性及文本与图像的语义一致性。</span><span class="en"><b>Project overview:</b> Proposed an iterative correction framework combining multimodal semantic recognition, text supervision, and diffusion generation to address the implicit semantics of classical poetry, the difficulty of representing imagery, and limited controllability of diffusion-generated content. A closed loop of image generation, semantic correction, and feedback-driven regeneration identifies and fixes core semantic elements of the initial image. Text supervision guides secondary diffusion generation to enable targeted correction and iterative refinement, reducing randomness and improving controllability and text–image semantic consistency.</span></p><p><span class="zh"><b>主要职责与成果：</b>完成古典诗词数据集构建、文本语义信息处理、迭代校正框架设计及二次扩散生成算法开发，实现从文本输入、初始图像生成到语义反馈校正的自动化算法流程，提出面向语义一致性与图像生成质量的完整评测策略；项目获批国家级大学生创新创业训练计划项目，相关研究论文以共同第一作者身份在 arXiv 公开。</span><span class="en"><b>Responsibilities and outcomes:</b> Completed construction of the classical-poetry dataset, textual semantic processing, iterative correction framework design, and secondary diffusion generation algorithms. Established an automated pipeline from text input and initial image generation to semantic-feedback correction, as well as a comprehensive evaluation strategy for semantic consistency and image quality. The project received national undergraduate innovation and entrepreneurship training program approval; the associated paper was made available on arXiv, with a co-first-author contribution.</span></p></div></article>
-<a class="repo" href="https://github.com/THULPX/Sismlpy"><svg class="ico"><use href="#github"/></svg><b>Sismlpy</b> <span class="zh">机器学习算法实现与学习笔记</span><span class="en">Machine learning implementations and notes</span> <svg class="ico"><use href="#external"/></svg></a>
-</section>
-
+</div></section>
 <section id="internships">
 <h2><span class="zh">实习经历</span><span class="en">Internship Experience</span></h2>
 <div class="timeline">
@@ -341,7 +539,9 @@ $$('.preview').forEach(link=>link.onclick=ev=>{
  if(ev.ctrlKey||ev.shiftKey||ev.metaKey||!viewer.showModal)return;
  ev.preventDefault();
  let fig=link.closest('figure'),locale=english()?'.en':'.zh';
- let label=fig.querySelector('figcaption>'+locale).textContent+' · '+fig.querySelector('.source '+locale).textContent;
+ const caption=fig.querySelector('figcaption>'+locale);
+ const source=fig.querySelector('.source '+locale);
+ const label=caption.textContent.trim()+(source?' · '+source.textContent.trim():'');
  $('#caption').textContent=label;pic.alt=label;pic.src=link.href;$('#original').href=link.href;
  viewer.showModal();magnify(false)
 });
